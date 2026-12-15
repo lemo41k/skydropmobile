@@ -1,0 +1,20 @@
+name: unzip
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ -f upgrader_render.zip ] || exit 0
+          unzip -q -o upgrader_render.zip
+          git rm -q --ignore-unmatch upgrader_render.zip upgrader_skydrop_v1*.zip
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m unpack
+          git push
