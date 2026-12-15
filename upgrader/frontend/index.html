@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body { margin: 0; background: #05070b; }
+      #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #05070b; color: #5b9bff; }
+      #boot svg { width: 64px; height: 64px; filter: drop-shadow(0 0 6px rgba(63, 124, 234, 0.75)); animation: bootspin 2.6s linear infinite; }
+      #boot b { font: 900 24px/1 Inter, system-ui, sans-serif; letter-spacing: -0.02em; color: #fff; }
+      #boot i { font-style: normal; color: #5b9bff; text-shadow: 0 0 18px rgba(63, 124, 234, 0.75); }
+      @keyframes bootspin { to { transform: rotate(360deg); } }
+    </style>
+    <title>SkyDrop — CS2 Skin Upgrade</title>
+  </head>
+  <body>
+    <div id="root"><div id="boot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><g transform="rotate(0 24 24)"><path d="M24 24V5"/><path d="M24 12l-5-5M24 12l5-5"/><path d="M24 19l-3.5-3.5M24 19l3.5-3.5"/></g><g transform="rotate(60 24 24)"><path d="M24 24V5"/><path d="M24 12l-5-5M24 12l5-5"/><path d="M24 19l-3.5-3.5M24 19l3.5-3.5"/></g><g transform="rotate(120 24 24)"><path d="M24 24V5"/><path d="M24 12l-5-5M24 12l5-5"/><path d="M24 19l-3.5-3.5M24 19l3.5-3.5"/></g><g transform="rotate(180 24 24)"><path d="M24 24V5"/><path d="M24 12l-5-5M24 12l5-5"/><path d="M24 19l-3.5-3.5M24 19l3.5-3.5"/></g><g transform="rotate(240 24 24)"><path d="M24 24V5"/><path d="M24 12l-5-5M24 12l5-5"/><path d="M24 19l-3.5-3.5M24 19l3.5-3.5"/></g><g transform="rotate(300 24 24)"><path d="M24 24V5"/><path d="M24 12l-5-5M24 12l5-5"/><path d="M24 19l-3.5-3.5M24 19l3.5-3.5"/></g><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/></svg><b><i>Sky</i>Drop</b></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

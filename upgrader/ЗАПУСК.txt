@@ -1,0 +1,19 @@
+БЫСТРЫЙ ЗАПУСК (SQLite, без Postgres/Redis)
+
+Терминал 1:
+  cd upgrader/backend
+  pip install -r requirements.txt
+  uvicorn app.main:app --port 8000
+
+Терминал 2:
+  cd upgrader/frontend
+  npm install
+  npm run dev -- --port 5173
+
+Открыть: http://localhost:5173
+
+- Скины: уже лежат в upgrader/catalog.db (34 795 шт). Кейсы строятся автоматически при первом старте бэкенда
+  (подожди 10-60 сек, потом обнови страницу).
+- Админка: войди через Steam аккаунтом 76561198894184285 -> в шапке появится кнопка "Control".
+  (владелец: SteamID 76561198894184285 прописан в backend/app/core/config.py и backend/.env; входи через Steam этим аккаунтом)
+- Если хочешь использовать Postgres: задай DATABASE_URL в backend/.env и залей database_skins_only.sql.

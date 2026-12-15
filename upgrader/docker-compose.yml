@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: upgrader
+      POSTGRES_PASSWORD: upgrader_secret_password
+      POSTGRES_DB: upgrader
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U upgrader"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://upgrader:upgrader_secret_password@postgres:5432/upgrader
+      REDIS_URL: redis://redis:6379/0
+      FRONTEND_URL: http://localhost:5174
+      JWT_SECRET: change-this-secret-in-production
+    ports:
+      - "8000:8000"
+
+volumes:
+  pg_data:
+  redis_data:

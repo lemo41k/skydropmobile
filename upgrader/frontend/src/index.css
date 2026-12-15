@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bs-bg: #05070b;
+  --color-bs-panel: #090c12;
+  --color-bs-card: #0d1119;
+  --color-bs-raised: #141a26;
+  --color-bs-line: #1b2332;
+  --color-bs-line-strong: #2a3550;
+  --color-bs-accent: #3f7cea;
+  --color-bs-accent-hi: #5b9bff;
+  --color-bs-text: #eef2f9;
+  --color-bs-muted: #8c97ab;
+  --color-bs-dim: #5a6477;
+  --color-bs-fail: #ff5c5c;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--color-bs-bg);
+  background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(63, 124, 234, 0.12), transparent 70%);
+  background-attachment: fixed;
+  color: var(--color-bs-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Thin subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2536;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d3a52;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Clean elevated card surface */
+.ui-card {
+  background-color: var(--color-bs-card);
+  border: 1px solid var(--color-bs-line);
+  border-radius: 16px;
+}
+
+.ui-surface {
+  background-color: var(--color-bs-panel);
+  border: 1px solid var(--color-bs-line);
+  border-radius: 16px;
+}
+
+.ui-input {
+  background-color: #070a0f;
+  border: 1px solid var(--color-bs-line);
+  border-radius: 10px;
+  color: var(--color-bs-text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ui-input::placeholder {
+  color: var(--color-bs-dim);
+}
+.ui-input:focus {
+  outline: none;
+  border-color: rgba(63, 124, 234, 0.55);
+  background-color: #0b0f16;
+}
+
+/* Minimal range slider */
+.ui-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-bs-accent) 0%,
+    var(--color-bs-accent) var(--fill, 0%),
+    #1c2536 var(--fill, 0%),
+    #1c2536 100%
+  );
+  cursor: pointer;
+}
+.ui-range:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.ui-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--color-bs-accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+.ui-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.ui-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--color-bs-accent);
+}
+
+/* Subtle micro-animations */
+@keyframes dropSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+.animate-drop-in {
+  animation: dropSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-gentle-shake {
+  animation: gentleShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes countPop {
+  0% { transform: scale(2.4); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes winnerIn {
+  0% { transform: translateY(-16px) scale(0.92); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(var(--rot, 540deg)); opacity: 0.9; }
+}
+
+.animate-count-pop {
+  animation: countPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-winner-in {
+  animation: winnerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation-name: confettiFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+/* Soft blue glow (not bright) */
+.bg-bs-accent {
+  box-shadow: 0 0 18px -5px rgba(63, 124, 234, 0.6);
+}
+.text-bs-accent {
+  text-shadow: 0 0 14px rgba(63, 124, 234, 0.4);
+}
+svg.text-bs-accent {
+  text-shadow: none;
+  filter: drop-shadow(0 0 4px rgba(63, 124, 234, 0.55));
+}
+.brand-sky {
+  color: #5b9bff;
+  text-shadow: 0 0 18px rgba(63, 124, 234, 0.75), 0 0 5px rgba(63, 124, 234, 0.5);
+}
+.brand-drop {
+  color: #ffffff;
+}
+
+@keyframes snowSpin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-snow-spin {
+  animation: snowSpin 2.6s linear infinite;
+}
+
+.snowflake {
+  filter: drop-shadow(0 0 6px rgba(63, 124, 234, 0.75));
+}
+
+/* ---- Cases ---- */
+@keyframes caseFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes caseShine {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes caseWinPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-case-float {
+  animation: caseFloat 3.6s ease-in-out infinite;
+}
+.animate-case-win {
+  animation: caseWinPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.case-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.group:hover .case-shine::after {
+  animation: caseShine 0.9s ease-out;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Cases: extra polish ---- */
+@keyframes caseTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+@keyframes caseBeam {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.animate-case-twinkle {
+  animation: caseTwinkle 2.8s ease-in-out infinite;
+}
+.animate-case-beam {
+  animation: caseBeam 3.2s ease-in-out infinite;
+}
+
+/* ---- Cases: lighter list + themed art ---- */
+.case-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 260px 260px;
+}
+.group:hover .case-hero {
+  animation: caseFloat 2.4s ease-in-out infinite;
+}
+@keyframes reelGlow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.animate-reel-glow {
+  animation: reelGlow 1.1s ease-in-out infinite;
+}
+
+
+/* ---- Mobile polish ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+@media (max-width: 767px) {
+  /* iOS zooms the whole page when a focused field has a font smaller than 16px */
+  input, select, textarea { font-size: 16px !important; }
+  /* cards/panels are padded a bit less on phones so content has more room */
+  .ui-surface.p-5 { padding: 1rem; }
+}
+
+/* ---- Mobile: comfortable touch targets ---- */
+@media (max-width: 767px) {
+  html { -webkit-tap-highlight-color: transparent; }
+  button, [role="button"], select, label { touch-action: manipulation; }
+  .ui-input { min-height: 42px; }
+  input[type="range"].ui-range { height: 6px; }
+  .ui-range::-webkit-slider-thumb { width: 24px; height: 24px; }
+  .ui-range::-moz-range-thumb { width: 24px; height: 24px; }
+}
+
+/* ---- Floating (frameless) case art ---- */
+@keyframes caseHover {
+  0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+  50% { transform: translateY(-5%) rotate(0.8deg); }
+}
+@keyframes caseShadow {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(0.82); opacity: 0.55; }
+}
+.animate-case-hover { animation: caseHover 4.2s ease-in-out infinite; will-change: transform; }
+.animate-case-shadow { animation: caseShadow 4.2s ease-in-out infinite; }
